@@ -1,0 +1,8 @@
+{
+  "fingerprint": "9f0cc93ba5a39820095b614e1fb1af04",
+  "action": "register"
+} {
+  "expires_in": 600,
+  "key": "8wS5NKsPLvBm9DgDHIVKndVxjlL7XAiq857WQEwNsjM=",
+  "session_id": "3xcn1hV_WsWNE8aUZKRDmnSyXSYfGDimshyDj3AAJYg"
+}

@@ -1,0 +1,42 @@
+https://keys.barbosasmobile.com/cdn-cgi/rum?                                                                                              {
+  "memory": {
+    "totalJSHeapSize": 6935786,
+    "usedJSHeapSize": 4580406,
+    "jsHeapSizeLimit": 990904320
+  },
+  "resources": [],
+  "referrer": "",
+  "eventType": 1,
+  "firstPaint": 0,
+  "firstContentfulPaint": 0,
+  "startTime": 1779474785637.9,
+  "versions": {
+    "fl": "2024.11.0",
+    "js": "2026.5.0",
+    "timings": 2
+  },
+  "pageloadId": "dea64e71-1008-4159-8a5e-e17365cd8adc",
+  "location": "https://keys.barbosasmobile.com/",
+  "nt": "navigate",
+  "timingsV2": {
+    "nextHopProtocol": "http/1.1",
+    "domainLookupStart": 44.40000009536743,
+    "domainLookupEnd": 44.40000009536743,
+    "connectStart": 44.40000009536743,
+    "connectEnd": 44.40000009536743,
+    "requestStart": 103.69999980926514,
+    "responseStart": 558.2999997138977,
+    "responseEnd": 566.0999999046326,
+    "domInteractive": 1233.5,
+    "domComplete": 1835.9000000953674,
+    "loadEventStart": 1836.1999998092651,
+    "loadEventEnd": 1836.5,
+    "finalResponseHeadersStart": 558.2999997138977,
+    "firstInterimResponseStart": 0,
+    "transferSize": 9781,
+    "decodedBodySize": 31660
+  },
+  "dt": "",
+  "siteToken": "ae9c55ebb8254af792b0a9b3e16a10ed",
+  "st": 2
+}        

@@ -1,0 +1,9 @@
+{
+  "category": "Games",
+  "id": "favicon.ico",
+  "name": "Private Project",
+  "supported_platforms": [
+    "ANDROID",
+    "IOS"
+  ]
+}

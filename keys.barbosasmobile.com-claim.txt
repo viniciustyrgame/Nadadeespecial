@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Barbosa Server</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Efeito de partículas de fundo */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(0, 123, 255, 0.4), transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(0, 123, 255, 0.3), transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(0, 123, 255, 0.5), transparent),
+        radial-gradient(2px 2px at 130px 80px, rgba(0, 123, 255, 0.4), transparent),
+        radial-gradient(1px 1px at 160px 120px, rgba(0, 123, 255, 0.3), transparent);
+      background-size: 200px 200px;
+      animation: sparkle 20s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes sparkle {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(-200px);
+      }
+    }
+
+    /* Container principal */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .container.wide {
+      max-width: 900px;
+    }
+
+    /* Cards */
+    .card {
+      background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(0, 123, 255, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      margin-bottom: 16px;
+    }
+
+    .card.glow {
+      box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(0, 123, 255, 0.15),
+        0 0 0 1px rgba(0, 123, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Logo */
+    .logo-section {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo-icon {
+      width: 80px;
+      height: 80px;
+      display: block;
+      margin: 0 auto 12px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 20px rgba(0, 123, 255, 0.5));
+    }
+
+    .logo-title {
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(135deg, #007BFF, #0056B3, #0099FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 22px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .logo-subtitle {
+      color: #888;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* Botões */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #007BFF, #0056B3);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0088FF, #0044BB);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(0, 123, 255, 0.5);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-discord {
+      background: linear-gradient(135deg, #5865F2, #4752C4);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(88, 101, 242, 0.4);
+    }
+
+    .btn-discord:hover {
+      background: linear-gradient(135deg, #6875F3, #5762D4);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(88, 101, 242, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ccc;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(0, 123, 255, 0.3);
+      color: #0056B3;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+    }
+
+    .btn-danger:hover {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Formulários */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #aaa;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(0, 123, 255, 0.2);
+      border-radius: 8px;
+      font-size: 14px;
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #007BFF;
+      background: rgba(0, 123, 255, 0.05);
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Mensagens */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .alert-error {
+      background: rgba(220, 38, 38, 0.15);
+      color: #0099FF;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .alert-info {
+      background: rgba(0, 123, 255, 0.15);
+      color: #66B3FF;
+      border: 1px solid rgba(0, 123, 255, 0.3);
+    }
+
+    .alert-danger {
+      background: rgba(220, 38, 38, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Pills/Tags */
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      background: linear-gradient(135deg, rgba(0, 123, 255, 0.2), rgba(0, 123, 255, 0.1));
+      border: 1px solid rgba(0, 123, 255, 0.3);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #0056B3;
+      margin-bottom: 16px;
+    }
+
+    .pill.success {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+      border-color: rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+
+    .pill.danger {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(220, 38, 38, 0.1));
+      border-color: rgba(220, 38, 38, 0.3);
+      color: #66B3FF;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: rgba(26, 26, 26, 0.8);
+      border-radius: 16px;
+      border: 1px solid rgba(0, 123, 255, 0.2);
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: contain;
+      border: 1px solid rgba(0, 123, 255, 0.3);
+    }
+
+    .header-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .header-subtitle {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+    }
+
+    .header-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-user-info {
+      text-align: right;
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .header-user-info {
+        display: block;
+      }
+    }
+
+    .header-user-name {
+      font-weight: 700;
+      color: #0056B3;
+      font-size: 14px;
+    }
+
+    .header-user-id {
+      font-size: 10px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .header-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 123, 255, 0.5);
+      padding: 2px;
+      background: #1a1a1a;
+    }
+
+    .header-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .btn-logout {
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #888;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-logout:hover {
+      background: rgba(220, 38, 38, 0.1);
+      border-color: rgba(220, 38, 38, 0.3);
+      color: #66B3FF;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 16px 8px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      border: 1px solid rgba(0, 123, 255, 0.1);
+    }
+
+    .stat-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #007BFF, #0056B3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* Code Box */
+    .code-box {
+      background: rgba(0, 0, 0, 0.5);
+      border: 2px dashed rgba(0, 123, 255, 0.4);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 3px;
+      word-break: break-all;
+      margin: 20px 0;
+    }
+
+    /* Captcha */
+    .captcha-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0;
+      min-height: 78px;
+    }
+
+    .captcha-container .h-captcha {
+      transform: scale(0.95);
+      transform-origin: center center;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 11px;
+      color: #555;
+    }
+
+    .footer a {
+      color: #007BFF;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Socials */
+    .socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .socials a {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .socials .instagram {
+      background: linear-gradient(135deg, #833ab4, #007BFF, #0099FF);
+      color: #fff;
+    }
+
+    .socials .telegram {
+      background: linear-gradient(135deg, #0088cc, #00aaff);
+      color: #fff;
+    }
+
+    .socials .whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+    }
+
+    /* Loading */
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loader {
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top: 3px solid #007BFF;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Warning Box */
+    .warning-box {
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .warning-box h4 {
+      color: #66B3FF;
+      font-size: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .warning-box ul {
+      list-style: none;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .warning-box li {
+      padding: 4px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .warning-box li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: #66B3FF;
+    }
+
+    /* Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Status indicator */
+    .status-online {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    /* Note */
+    .note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: rgba(0, 123, 255, 0.1);
+      border-radius: 8px;
+      font-size: 12px;
+      color: #0056B3;
+      margin-top: 16px;
+    }
+
+    .note::before {
+      content: '💡';
+    }
+
+    /* Muted text */
+    .text-muted {
+      color: #888;
+      font-size: 13px;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      height: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #007BFF, #0056B3);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    /* Admin specific */
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .admin-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* Danger zone */
+    .danger-zone {
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+    }
+
+    /* Links */
+    .link {
+      color: #007BFF;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.3s ease;
+    }
+
+    .link:hover {
+      color: #0056B3;
+      text-decoration: underline;
+    }
+
+    /* ============================================ */
+    /* COOKIE BANNER                               */
+    /* ============================================ */
+
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      z-index: 9999;
+      border-top: 1px solid rgba(0, 123, 255, 0.3);
+      box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      transform: translateY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .cookie-banner.hidden {
+      transform: translateY(100%);
+      pointer-events: none;
+    }
+
+    .cookie-banner-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cookie-banner-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .cookie-banner-text {
+      color: #ccc;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .cookie-banner-text strong {
+      color: #0056B3;
+    }
+
+    .cookie-banner-actions {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .cookie-banner-btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .cookie-banner-btn.accept {
+      background: linear-gradient(135deg, #007BFF, #0056B3);
+      color: #000;
+      box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+    }
+
+    .cookie-banner-btn.accept:hover {
+      background: linear-gradient(135deg, #0088FF, #0099FF);
+      transform: translateY(-2px);
+    }
+
+    .cookie-banner-btn.decline {
+      background: rgba(255, 255, 255, 0.05);
+      color: #888;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cookie-banner-btn.decline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .cookie-banner {
+        flex-direction: column;
+        padding: 16px;
+        text-align: center;
+      }
+
+      .cookie-banner-content {
+        flex-direction: column;
+      }
+
+      .cookie-banner-actions {
+        width: 100%;
+      }
+
+      .cookie-banner-btn {
+        flex: 1;
+      }
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .loading-overlay.active {
+      display: flex;
+    }
+
+    .loading-overlay .loader {
+      width: 40px;
+      height: 40px;
+      border-width: 4px;
+    }
+
+    .loading-overlay-text {
+      color: #0056B3;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+    }
+
+    /* Form blocked state */
+    .form-blocked {
+      opacity: 0.5;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+
+    /* Security badge */
+    .security-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(0, 123, 255, 0.1);
+      border: 1px solid rgba(0, 123, 255, 0.3);
+      border-radius: 20px;
+      font-size: 10px;
+      color: #0056B3;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .security-badge::before {
+      content: '🔒';
+    }
+
+    /* Info box */
+    .info-box {
+      background: rgba(0, 123, 255, 0.1);
+      border: 1px solid rgba(0, 123, 255, 0.3);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: #0056B3;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .info-box strong {
+      color: #0099FF;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .container {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .logo-title {
+        font-size: 18px;
+      }
+
+      .stat-value {
+        font-size: 22px;
+      }
+
+      .code-box {
+        font-size: 16px;
+        padding: 16px;
+      }
+
+      .btn {
+        padding: 12px 16px;
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <!-- ============================================ -->
+  <!-- BIBLIOTECA DE CRIPTOGRAFIA AES (FRONTEND)   -->
+  <!-- ============================================ -->
+  <script>
+    // Crypto Utils - Criptografia AES no Frontend
+    window.CryptoUtils = (function() {
+      // Converter string para ArrayBuffer
+      function str2ab(str) {
+        const buf = new ArrayBuffer(str.length);
+        const bufView = new Uint8Array(buf);
+        for (let i = 0; i < str.length; i++) {
+          bufView[i] = str.charCodeAt(i);
+        }
+        return buf;
+      }
+
+      // Converter ArrayBuffer para string
+      function ab2str(buf) {
+        return String.fromCharCode.apply(null, new Uint8Array(buf));
+      }
+
+      // Base64 encode/decode
+      function base64Encode(str) {
+        return btoa(str);
+      }
+
+      function base64Decode(str) {
+        return atob(str);
+      }
+
+      // Importar chave AES
+      async function importKey(keyBase64) {
+        const keyData = Uint8Array.from(base64Decode(keyBase64), c => c.charCodeAt(0));
+        return await crypto.subtle.importKey(
+          'raw',
+          keyData, {
+            name: 'AES-CBC'
+          },
+          false,
+          ['encrypt', 'decrypt']
+        );
+      }
+
+      // Encriptar dados
+      async function encrypt(data, keyBase64) {
+        try {
+          const key = await importKey(keyBase64);
+          const iv = crypto.getRandomValues(new Uint8Array(16));
+          const encoded = new TextEncoder().encode(JSON.stringify(data));
+
+          const encrypted = await crypto.subtle.encrypt({
+              name: 'AES-CBC',
+              iv: iv
+            },
+            key,
+            encoded
+          );
+
+          const ivBase64 = base64Encode(ab2str(iv));
+          const encryptedBase64 = base64Encode(ab2str(encrypted));
+
+          return ivBase64 + ':' + encryptedBase64;
+        } catch (error) {
+          console.error('[CRYPTO] Erro ao encriptar:', error);
+          return null;
+        }
+      }
+
+      // Decriptar dados
+      async function decrypt(encryptedData, keyBase64) {
+        try {
+          const parts = encryptedData.split(':');
+          if (parts.length < 2) throw new Error('Formato inválido');
+
+          const iv = Uint8Array.from(base64Decode(parts[0]), c => c.charCodeAt(0));
+          const encrypted = Uint8Array.from(base64Decode(parts.slice(1).join(':')), c => c.charCodeAt(0));
+
+          const key = await importKey(keyBase64);
+
+          const decrypted = await crypto.subtle.decrypt({
+              name: 'AES-CBC',
+              iv: iv
+            },
+            key,
+            encrypted
+          );
+
+          const decoded = new TextDecoder().decode(decrypted);
+          return JSON.parse(decoded);
+        } catch (error) {
+          console.error('[CRYPTO] Erro ao decriptar:', error);
+          return null;
+        }
+      }
+
+      // Gerar nonce único
+      function generateNonce() {
+        const array = new Uint8Array(16);
+        crypto.getRandomValues(array);
+        return Array.from(array, b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      // Gerar fingerprint do dispositivo
+      function generateFingerprint() {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.textBaseline = 'top';
+        ctx.font = '14px Arial';
+        ctx.fillText('fingerprint', 2, 2);
+        const canvasData = canvas.toDataURL();
+
+        const data = [
+          navigator.userAgent,
+          navigator.language,
+          screen.width + 'x' + screen.height,
+          screen.colorDepth,
+          new Date().getTimezoneOffset(),
+          canvasData.substring(0, 100)
+        ].join('|');
+
+        // Simple hash
+        let hash = 0;
+        for (let i = 0; i < data.length; i++) {
+          const char = data.charCodeAt(i);
+          hash = ((hash << 5) - hash) + char;
+          hash = hash & hash;
+        }
+        return Math.abs(hash).toString(16);
+      }
+
+      return {
+        encrypt,
+        decrypt,
+        generateNonce,
+        generateFingerprint
+      };
+    })();
+
+    // ============================================
+    // SECURE API CLIENT
+    // ============================================
+    window.SecureAPI = (function() {
+      let sessionId = null;
+      let sessionKey = null;
+      let initialized = false;
+
+      // Inicializar sessão segura
+      async function init(action = 'page_load') {
+        try {
+          const fingerprint = CryptoUtils.generateFingerprint();
+
+          const response = await fetch('/api/session/init', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              fingerprint,
+              action
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error('Falha ao inicializar sessão');
+          }
+
+          const data = await response.json();
+          sessionId = data.session_id;
+          sessionKey = data.key;
+          initialized = true;
+
+          console.log('[SECURE] 🔐 Sessão segura iniciada');
+          console.log('[SECURE] Session ID:', sessionId.substring(0, 20) + '...');
+
+          return true;
+        } catch (error) {
+          console.error('[SECURE] ❌ Erro ao inicializar:', error);
+          return false;
+        }
+      }
+
+      // Enviar request criptografada
+      async function secureRequest(action, data = {}) {
+        if (!initialized) {
+          await init(action);
+        }
+
+        try {
+          const payload = {
+            action,
+            nonce: CryptoUtils.generateNonce(),
+            timestamp: Date.now(),
+            ...data
+          };
+
+          const encrypted = await CryptoUtils.encrypt(payload, sessionKey);
+
+          if (!encrypted) {
+            throw new Error('Falha ao encriptar dados');
+          }
+
+          const response = await fetch('/api/secure/process', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Session-ID': sessionId
+            },
+            body: JSON.stringify({
+              data: encrypted
+            })
+          });
+
+          if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error || 'Request failed');
+          }
+
+          const responseData = await response.json();
+
+          if (responseData.encrypted && responseData.data) {
+            const decrypted = await CryptoUtils.decrypt(responseData.data, sessionKey);
+            console.log('[SECURE] ✅ Resposta decriptada:', decrypted);
+            return decrypted;
+          }
+
+          return responseData;
+        } catch (error) {
+          console.error('[SECURE] ❌ Erro na request:', error);
+          throw error;
+        }
+      }
+
+      // Verificar se está inicializado
+      function isInitialized() {
+        return initialized;
+      }
+
+      // Obter session ID (para debug)
+      function getSessionId() {
+        return sessionId;
+      }
+
+      return {
+        init,
+        secureRequest,
+        isInitialized,
+        getSessionId
+      };
+    })();
+
+    // Inicializar automaticamente ao carregar a página
+    document.addEventListener('DOMContentLoaded', function() {
+      // Inicializar sessão segura em background
+      SecureAPI.init('page_load').then(success => {
+        if (success) {
+          console.log('[SECURE] ✅ Sistema de criptografia ativo');
+        }
+      });
+    });
+  </script>
+
+</head>
+
+<body>
+  <div class="container">
+    <div class="card glow">
+
+      <!-- Key Liberada -->
+      <div class="logo-section">
+        <span class="logo-icon">🎉</span>
+      </div>
+
+      <div class="pill success" style="display: block; text-align: center;">✅ KEY LIBERADA</div>
+
+      <h1 style="font-family: 'Orbitron', sans-serif; font-size: 22px; text-align: center; margin-bottom: 12px;">
+        Pronto! Essa é a sua key
+      </h1>
+
+      <p class="text-muted" style="text-align: center; margin-bottom: 8px;">
+        Copie agora. Você voltará ao início em <strong style="color: #ff9900;"><span id="sec">5</span>s</strong>
+      </p>
+
+      <div class="code-box" id="codeBox">3edc48f8-23c5-40fb-9391-2da3d4af3335</div>
+
+      <button class="btn btn-success" id="copyBtn" style="margin-bottom: 12px;">
+        📋 Copiar Key
+      </button>
+
+      <a href="/" class="btn btn-secondary">
+        ← Voltar Agora
+      </a>
+
+
+      <div class="note">
+        Para resgatar outra key, é necessário passar pelo processo novamente.
+      </div>
+    </div>
+
+    <!-- Redes Sociais -->
+
+
+    <div class="footer">
+      <p>Barbosa Server • Entrega de Key</p>
+    </div>
+  </div>
+
+
+  <script>
+    (function() {
+      const copyBtn = document.getElementById("copyBtn");
+      const codeBox = document.getElementById("codeBox");
+      const secEl = document.getElementById("sec");
+
+      copyBtn?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(codeBox.textContent);
+          copyBtn.textContent = "✅ Copiado!";
+          copyBtn.style.background = "linear-gradient(135deg, #10b981, #059669)";
+          setTimeout(() => {
+            copyBtn.textContent = "📋 Copiar Key";
+            copyBtn.style.background = "";
+          }, 2000);
+        } catch {
+          copyBtn.textContent = "❌ Erro ao copiar";
+          setTimeout(() => {
+            copyBtn.textContent = "📋 Copiar Key";
+          }, 2000);
+        }
+      });
+
+      let s = Number(secEl?.textContent || "5");
+      const t = setInterval(() => {
+        s -= 1;
+        if (secEl) secEl.textContent = String(Math.max(0, s));
+        if (s <= 0) {
+          clearInterval(t);
+          window.location.href = "/";
+        }
+      }, 1000);
+    })();
+  </script>
+
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"ae9c55ebb8254af792b0a9b3e16a10ed","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+
+</html>

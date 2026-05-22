@@ -1,0 +1,13 @@
+{
+  "authorized": false,
+  "ban_reason": "",
+  "banned": false,
+  "created_at": "",
+  "dc_id": "526730420096598017",
+  "last_login": "2026-05-17T19:14:43.362423",
+  "nickname": "MrViniVechis",
+  "renovation": false,
+  "success": true,
+  "uid": 10350783,
+  "username": "MrViniVx"
+}

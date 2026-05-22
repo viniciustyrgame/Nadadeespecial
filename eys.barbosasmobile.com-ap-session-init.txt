@@ -1,0 +1,8 @@
+url keys.barbosasmobile.com/api/session/init                                                                                                     {
+  "fingerprint": "6080664d",
+  "action": "page_load"
+}                                                                                                                                                       {
+  "session_id": "8ukY4Y88CBKokVSYqVlG4l8cUPDPJICF0rucU9nJRR8",
+  "key": "X02ayOu42PoLTigPPxIVMy3aci3yL5ANR7wy0ACYhCA=",
+  "expires_in": 600
+}                                                                                                                                                                                                                  
